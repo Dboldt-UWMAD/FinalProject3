@@ -1,0 +1,336 @@
+/* Job Opportunities Finder - Stylesheet */
+
+/* Base Styles */
+html, body {
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Page Header */
+.page-header {
+    background: #001f3f;
+    color: white;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Main Layout */
+.main-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    height: calc(100vh - 80px);
+    position: relative;
+}
+
+#viewDiv {
+    flex: 1;
+    height: 100%;
+    width: 100%;
+}
+
+/* Filters Container */
+#filters-container {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 100;
+    max-width: 320px;
+}
+
+.filters-box {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.filters-title {
+    margin: 0 0 15px 0;
+    font-size: 1.3rem;
+    color: #001f3f;
+    border-bottom: 2px solid #001f3f;
+    padding-bottom: 8px;
+}
+
+/* Features List Box */
+.features-box {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    max-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.features-title {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    color: #001f3f;
+    border-bottom: 2px solid #001f3f;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.features-list {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 5px;
+}
+
+.search-jobs-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.search-jobs-input:focus {
+    outline: none;
+    border-color: #001f3f;
+}
+
+.search-jobs-input::placeholder {
+    color: #999;
+}
+
+.feature-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid #001f3f;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.feature-item:hover {
+    background: #e9ecef;
+    border-left-color: #0056b3;
+    transform: translateX(3px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.feature-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #001f3f;
+    margin-bottom: 6px;
+}
+
+.feature-details {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.loading-message, .no-results, .error-message {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.error-message {
+    color: #d9534f;
+}
+
+.filters-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Filter Controls */
+.filter-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.filter-select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.filter-select:hover {
+    border-color: #001f3f;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #007ac2;
+    box-shadow: 0 0 0 2px rgba(0, 122, 194, 0.2);
+}
+
+/* Salary Filter */
+.salary-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.salary-display {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #001f3f;
+    min-width: 50px;
+}
+
+.salary-range {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #ccc, #007ac2);
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+}
+
+.salary-range::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #001f3f;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.salary-range::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.salary-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #001f3f;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.salary-range::-moz-range-thumb:hover {
+    transform: scale(1.1);
+}
+
+/* Clear Button */
+.clear-filters-btn {
+    width: 100%;
+    padding: 10px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-filters-btn:hover {
+    background: #c82333;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.clear-filters-btn:active {
+    transform: scale(0.98);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .page-header {
+        font-size: 1.5rem;
+        height: 60px;
+        padding: 15px;
+    }
+    
+    .main-content {
+        height: calc(100vh - 60px);
+    }
+    
+    #filters-container {
+        max-width: 280px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    .filters-box {
+        padding: 12px;
+    }
+    
+    .filters-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        font-size: 1.2rem;
+        height: 50px;
+        letter-spacing: 1px;
+    }
+    
+    .main-content {
+        height: calc(100vh - 50px);
+    }
+    
+    #filters-container {
+        max-width: calc(100vw - 20px);
+        top: 8px;
+        left: 8px;
+        right: 8px;
+    }
+    
+    .filters-box {
+        padding: 10px;
+    }
+    
+    .filters-title {
+        font-size: 1rem;
+    }
+    
+    .filter-label {
+        font-size: 0.85rem;
+    }
+    
+    .filter-select {
+        font-size: 0.85rem;
+        padding: 6px;
+    }
+}

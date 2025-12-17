@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPlotter</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://js.arcgis.com/4.25/esri/themes/light/main.css">
+    <script src="https://js.arcgis.com/4.25/"></script>
+</head>
+
+<body>
+    <h1 class="page-header">JobPlotter</h1>
+    
+    <div class="main-content">
+        
+        <!-- Filters -->
+        <div id="filters-container">
+            <div class="filters-box">
+                <h3 class="filters-title">Filter Jobs</h3>
+                <div class="filters-group">
+                    <div class="filter-item">
+                        <label for="state-filter" class="filter-label">State:</label>
+                        <select id="state-filter" class="filter-select">
+                            <option value="">All States</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label for="job-type-filter" class="filter-label">Job Type:</label>
+                        <select id="job-type-filter" class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label for="salary-filter" class="filter-label">Salary:</label>
+                        <div class="salary-wrapper">
+                            <span id="salary-min-display" class="salary-display">$40k</span>
+                            <input type="range" id="salary-filter" min="40000" max="150000" step="5000" value="40000" class="salary-range">
+                            <span id="salary-max-display" class="salary-display">$150k+</span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <button id="clear-filters" class="clear-filters-btn">Clear Filters</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature List -->
+            <div class="features-box">
+                <h3 class="features-title">Jobs List (<span id="feature-count">0</span>)</h3>
+                <input type="text" id="search-jobs" class="search-jobs-input" placeholder="Search jobs by title or company...">
+                <div id="features-list" class="features-list">
+                    <p class="loading-message">Loading jobs...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Map -->
+        <div id="viewDiv"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
